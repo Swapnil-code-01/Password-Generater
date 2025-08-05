@@ -1,0 +1,68 @@
+<html>
+<head>
+<title>Password Generator</title>
+<style>
+   * { font-size: 30px; text-align: center; }
+   h1 { color: white; background-color: black; border-radius: 30px; padding: 10px; }
+   body { background-color: Gray; }
+   input[type=checkbox] { width: 20px; height: 20px; }
+</style>
+</head>
+<body>
+    <h1>Password Generator</h1>
+
+    <form onsubmit="show(event)">
+        Password Length: <input type="number" id="len" min="6" max="12" />
+        <br/><br/>
+        <input type="checkbox" id="uc"/>Uppercase
+        <input type="checkbox" id="di"/>Digit
+        <input type="checkbox" id="sp"/>Special Characters
+        <br/><br/>
+        <input type="submit" value="Generate Password"/>
+    </form>
+
+    <h2 id="msg"></h2>
+
+<script>
+function show(event){
+    event.preventDefault();
+
+    let len = document.getElementById("len");
+    let uc = document.getElementById("uc");
+    let di = document.getElementById("di");
+    let sp = document.getElementById("sp");
+    let msg = document.getElementById("msg");
+
+    if(len.value === ""){
+        alert("Length cannot be empty");
+        msg.innerHTML="";
+        len.focus();
+        return;
+    }
+
+    let le = parseInt(len.value);
+    if(le < 6 || le > 12){
+        alert("Password Length Should be min 6 and max 12");
+        msg.innerHTML="";
+        len.focus();
+        return;
+    }
+
+    let text = "qwertyuiopasdfghjklzxcvbnm";
+
+    if(uc.checked) text += "QWERTYUIOPASDFGHJKLZXCVBNM";
+    if(di.checked) text += "0123456789";
+    if(sp.checked) text += "!@#$%^&*()";
+
+    let pw = "";
+    for(let i = 0; i < le; i++){
+        let r = Math.floor(Math.random() * text.length);
+        pw += text[r];
+    }
+
+    msg.innerHTML = "Generated Password: " + pw;
+}
+</script>
+
+</body>
+</html>
